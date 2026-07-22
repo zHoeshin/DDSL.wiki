@@ -19,6 +19,7 @@ somesprite: sometext {
 somevar <- someInputType {
     someparam = somevalue
 }
+# matching by value after input is also optional
 - somebranch1 # branch executed if player's output is same as `somebranch1`
     do1
 - somebranch2 ? condition # this branch is only created if `condition` is true
