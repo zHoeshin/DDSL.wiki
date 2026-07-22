@@ -5,7 +5,7 @@ DDSL does not provide a built-in dialog box, meaning one needs to be created. Fo
     - After the player confirms, skips or finishes the dialog, `signal outputComplete()` must be emitted
 - `func input(type: Dialog.InputOption, branches: Array, options: Dictionary = {})`
     - Used for getting input from the player. The `type` parameter can have any data needed to correctly set up correct input UI, so checking against all supported input classes is needed
-    - The `branches` argument passes all non-null branches if any matching is present
+    - The `branches` argument passes the values all non-null branches match if any matching is present
     - After input complete, must emit `signal inputComplete(value: Variant)`, passing the player input as `value`
 In both cases, the `options` parameter passes additional arguments to the dialog box, not regulated by the plugin.
 
