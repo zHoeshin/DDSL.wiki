@@ -11,7 +11,7 @@ somesprite: sometext {
     someparam = somevalue
 }
 
-# this creates an input for the player to respond to in accordange to the `someInputType` descriptor
+# this creates an input for the player to respond to in accordance to the `someInputType` descriptor
 # after that, `somevar` is assigned to the player's output
 # the dictionary literal is passed as `options` to the dialog box
 # `somevar` is optional and if omitted the result is not assigned
