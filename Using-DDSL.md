@@ -12,7 +12,7 @@ In both cases, the `options` parameter passes additional arguments to the dialog
 An [example implementation](https://github.com/zHoeshin/DDSL/blob/main/example/dialogBox.tscn) can be found in the project's github
 
 # Creating a dialog script
-To create a dialog script, create a text file, ending with `.ddsl`. You can open it in Godot's built-in script editor. It should not be highlighted by default. To enable highlighting, in the editor menu, go to `Edit > Syntax Highlighter` and select `DDSL`. After this the dialog script can be edited. The language for it is detailed in [DDSL Language](https://github.com/zHoeshin/DDSL/wiki/...)
+To create a dialog script, create a text file, ending with `.ddsl`. You can open it in Godot's built-in script editor. It should not be highlighted by default. To enable highlighting, in the editor menu, go to `Edit > Syntax Highlighter` and select `DDSL`. After this the dialog script can be edited. The language for it is detailed in [DDSL Language](https://github.com/zHoeshin/DDSL/wiki/Scripting)
 
 # Using the Dialog autoload
 All interactions with the plugin are expected to be done primarily using the `Dialog` autoload. It has these main elements
