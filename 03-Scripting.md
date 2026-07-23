@@ -72,7 +72,7 @@ somevar2 = "b"
 edwin: "Vars {a} {b} {a + b} {2 ** 4 + 3}" # outputs "Vars a b ab 19"
 edwin: "No vars \{a} \{2 ** 4 + 3}" # backslash escapes interpolation, so output is "No vars {a} {2 ** 4 + 3}"
 ```
-Interpolation is performed on all strings in the context they are used in, not just on string literals
+All strings are interpolated in the context they are used in.
 
 ### Resources
 Resources can be loaded using `^"res://path/to/resource"` syntax. For example `^"res://sprites/portraits.edwin.png"`, `^"res://scripts/cutscene.gd"`, `^"res://dialogBoxes/default.tscn"`. If the loaded resource is a script or a scene, it is instantiated automatically.
