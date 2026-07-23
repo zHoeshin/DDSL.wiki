@@ -74,6 +74,9 @@ edwin: "No vars \{a} \{2 ** 4 + 3}" # backslash escapes interpolation, so output
 ```
 All strings are interpolated in the context they are used in.
 
+### Translated strings
+Translation is a built-in functionality. Strings which are keys to be translated are prefixed with `tr`, for example `tr"edwin.greet"`. Interpolation is also functional for translated strings. First, the key to be translated(the string literal in the script) is interpolated. Then, after translation is performed, the translated string is also interpolated. For example, `tr"gameover.{deathcount}"` will look up keys `"gameover.1"`, `"gameover.4"`, ...; after that, those messages get interpolated. For example, if key `"gameover.1"` returns `"Come on, get up, {Global.playerName}"`, the output will be `"Come on, get up, PlayerNameHere"`.
+
 ### Resources
 Resources can be loaded using `^"res://path/to/resource"` syntax. For example `^"res://sprites/portraits.edwin.png"`, `^"res://scripts/cutscene.gd"`, `^"res://dialogBoxes/default.tscn"`. If the loaded resource is a script or a scene, it is instantiated automatically.
 
