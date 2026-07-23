@@ -168,4 +168,4 @@ topping <- option {
 test: "Selected {flavor} with \{{topping}}"
 ```
 
-Note that all labels are hoisted, meaning, the value of the label is determined before any other code runs. This means that using dynamically set variables in a label is impossible. It is, however, possible to use dynamic values in jumps
+Note that labels are hoisted, meaning their definition is executed before any other code. Since the name of a label is also an expression, it is possible to use runtime values in the name, but not script-local variables, which don't exist at the time of label name evaluation
