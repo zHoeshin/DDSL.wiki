@@ -24,6 +24,7 @@ somevar <- someInputType {
     do1
 - somebranch2 ? condition # this branch is only created if `condition` is true
     do2
+- somebranch3 # this branch has no body. this is allowed for branches of an input statement but not for branches of a match statement
 --
     dodefault
 
