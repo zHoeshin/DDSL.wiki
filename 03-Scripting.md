@@ -60,11 +60,21 @@ somevar = someval1 + someval2
 
 # Values
 ## Literals
+### Numbers
 Numbers can only be digits 0-9, with optional period. For example `12345`, `12.34`.
-`.5` or `1.` are not valid numerals.
+`.5` or `1.` are not valid numerals. Different bases, such as hex 0xae, binary 0b1001 or octal 0x765 are not currently supported
 
-Strings are quoted with either `"` or `'`.
+### Strings
+Strings are quoted with either `"` or `'`. String interpolation is supported: a part of a string can be delimitered by `{}`. In which case, the contents are executed as an expression, for example
+```
+somevar = "a"
+somevar2 = "b"
+edwin: "Vars {a} {b} {a + b} {2 ** 4 + 3}" # outputs "Vars a b ab 19"
+edwin: "No vars \{a} \{2 ** 4 + 3}" # backslash escapes interpolation, so output is "No vars {a} {2 ** 4 + 3}"
+```
+Interpolation is performed on all strings in the context they are used in, not just on string literals
 
+### Resources
 Resources can be loaded using `^"res://path/to/resource"` syntax. For example `^"res://sprites/portraits.edwin.png"`, `^"res://scripts/cutscene.gd"`, `^"res://dialogBoxes/default.tscn"`. If the loaded resource is a script or a scene, it is instantiated automatically.
 
 This means, a script can be imported by `binding = ^"res://path/to/script.gd"` and setting a dialog box is possible via `[^"res://path/to/dialogBox.tscn"]`.
