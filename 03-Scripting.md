@@ -124,3 +124,48 @@ a ?! b | none |  if a is null, returns b
 Any overloadable operator can have a secondary method prefixed with `_r` for when `self` is the right hand side. For example, for `5 + someCustomClass`, `int` does not implement `_add`. If `CustomClass` impelemnts `_add_r`, that method is called with `5` as the argument. Otherwise, the interpreter falls back to using Godot's native addition
 
 <sup>*note</sup>: For example, `"Red" ? prevColor != _` will return null if `prevColor == "Red"`. This is primarily used for branches in input statements(any branch matching a `null` is ignored). If the right hand size of the `?` has a `_`, `_` is substituted with the left hand side value. If no `_` is present, left hand side is not evaluated unless right hand side is true.
+
+# Labels and Go-To's
+The language supports scoped goto's. This means that it is possible to jump to any label within the current scope or any parent scope.
+
+`|-> label` is used for declaring a label, `|<- label` is used for jumping to that label, for example
+```ddsl
+test: "Which?" {
+	autoconfirm = true
+}
+flavor <- option
+- "Cinnamon"
+	
+- "Chocolate"
+	
+- "Banana"
+	
+- "Plain"
+	
+
+repeating = false
+
+test: "Topping?" {
+	autoconfirm = true
+}
+|-> "Repeat topping" # declaring a label to jump to
+topping <- option {
+	noSelectionReset = repeating
+}
+- "Cinnamon" ? _ != flavor ?! "[color=gray]Cinnamon\n[font_size=16]already main flavor[/font_size][/color]"
+	
+- "Chocolate" ? _ != flavor ?! "[color=gray]Chocolate\n[font_size=16]already main flavor[/font_size][/color]"
+	
+- "Banana" ? _ != flavor ?! "[color=gray]Banana\n[font_size=16]already main flavor[/font_size][/color]"
+	
+- "Plain" ? _ != flavor ?! "[color=gray]Plain\n[font_size=16]already main flavor[/font_size][/color]"
+	
+
+? flavor in topping
+	repeating = true
+	|<- "Repeat topping" # jumping to force selecting a different option
+
+test: "Selected {flavor} with \{{topping}}"
+```
+
+Note that all labels are hoisted, meaning, the value of the label is determined before any other code runs. This means that using dynamically set variables in a label is impossible. It is, however, possible to use dynamic values in jumps
