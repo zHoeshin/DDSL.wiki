@@ -124,8 +124,13 @@ a ^ b | _xor |
 a = b | none |  
 a ? b | none |  if b is falsey, returns a. b can reference a as `_` <sup>*note</sup>
 a ?! b | none |  if a is null, returns b
+~a | _inv |
+!a | _not |
++a | _pos |
+-a | _neg |
+tr a | _tr | if a has method _tr, calls it. otherwise, calls tr(str(a)) for translation
 
-Any overloadable operator can have a secondary method prefixed with `_r` for when `self` is the right hand side. For example, for `5 + someCustomClass`, `int` does not implement `_add`. If `CustomClass` impelemnts `_add_r`, that method is called with `5` as the argument. Otherwise, the interpreter falls back to using Godot's native addition
+Any overloadable infix operator can have a secondary method prefixed with `_r` for when `self` is the right hand side. For example, for `5 + someCustomClass`, `int` does not implement `_add`. If `CustomClass` impelemnts `_add_r`, that method is called with `5` as the argument. Otherwise, the interpreter falls back to using Godot's native addition
 
 <sup>*note</sup>: For example, `"Red" ? prevColor != _` will return null if `prevColor == "Red"`. This is primarily used for branches in input statements(any branch matching a `null` is ignored). If the right hand size of the `?` has a `_`, `_` is substituted with the left hand side value. If no `_` is present, left hand side is not evaluated unless right hand side is true.
 
