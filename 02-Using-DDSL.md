@@ -47,9 +47,28 @@ For the script to be able to interact with the game's world, you should first se
 Dialog.start("res://path/to/dialog.ddsl")
 
 # callback is executed just after the `Dialog.dialogEnded` signal is emitted
-Dialog.start("res://path/to/dialog.ddsl", _some_callback)
+Dialog.start("res://path/to/dialog.ddsl", null, _some_callback)
+
+# an options object can also be passed for additional control
+Dialog.start("res://path/to/dialog.ddsl", defaultOptions)
+
+# or combined
+Dialog.start("res://path/to/dialog.ddsl", defaultOptions, _some_callback)
 
 # starting the dialog will freeze current execution until it is done, but aside from that it is the same
 var variables = await Dialog.start("res://path/to/dialog.ddsl")
-var variables = await Dialog.start("res://path/to/dialog.ddsl", _some_callback)
+var variables = await Dialog.start("res://path/to/dialog.ddsl", null, _some_callback)
+var variables = await Dialog.start("res://path/to/dialog.ddsl", defaultOptions)
+var variables = await Dialog.start("res://path/to/dialog.ddsl", defaultOptions, _some_callback)
 ```
+
+## Options
+The options class is used to pass additional information to the interpreter
+```
+Dialog.Options.new(
+	variables: Dictionary # variables accessible to the interpreter, they are identical to those declared by the dialog
+	constants: Dictionary = {} # same as variables but not reassignable
+	canAccessAutoloads: bool # toggles a dialog's ability to access singletons for sandboxing
+)
+```
+Any of the fields can be set to null, in which case the default value will be used
