@@ -115,15 +115,16 @@ a >= b | _ge |
 a <= b | _le |  
 a == b | _eq |  
 a != b | _ne |  
-a && b | _land |  Can convert a and b to bool if they implement `_to_bool` method
-a || b | _lor |  Can convert a and b to bool if they implement `_to_bool` method
+a && b | _land |  Can convert a and b to bool if they implement `_to_bool` method. Shortcircuits
+a || b | _lor |  Can convert a and b to bool if they implement `_to_bool` method. Shortcircuits
 a ^^ b | _lxor |  Can convert a and b to bool if they implement `_to_bool` method. Falls back to `bool(a) != bool(b)`
 a & b | _and |  
 a | b | _xor |  
 a ^ b | _xor |  
 a = b | none |  
-a ? b | none |  if b is falsey, returns a. b can reference a as `_` <sup>*note</sup>
+a ? b | none |  can convert b to bool using `_to_bool` method. if b is falsey, returns a. b can reference a as `_` <sup>*note</sup>
 a ?! b | none |  if a is null, returns b
+a match b| _match | used to match a value to a branch in match statements and input branches. attempts to use a._match(b) then b._match_r(a), then a._eq(b), then b._eq_r(a), then built-in a==b
 ~a | _inv |
 !a | _not |
 +a | _pos |
@@ -144,13 +145,9 @@ test: "Which?" {
 }
 flavor <- option
 - "Cinnamon"
-	
 - "Chocolate"
-	
 - "Banana"
-	
 - "Plain"
-	
 
 repeating = false
 
@@ -162,13 +159,9 @@ topping <- option {
 	noSelectionReset = repeating
 }
 - "Cinnamon" ? _ != flavor ?! "[color=gray]Cinnamon\n[font_size=16]already main flavor[/font_size][/color]"
-	
-- "Chocolate" ? _ != flavor ?! "[color=gray]Chocolate\n[font_size=16]already main flavor[/font_size][/color]"
-	
-- "Banana" ? _ != flavor ?! "[color=gray]Banana\n[font_size=16]already main flavor[/font_size][/color]"
-	
+- "Chocolate" ? _ != flavor ?! "[color=gray]Chocolate\n[font_size=16]already main flavor[/font_size][/color]"	
+- "Banana" ? _ != flavor ?! "[color=gray]Banana\n[font_size=16]already main flavor[/font_size][/color]"	
 - "Plain" ? _ != flavor ?! "[color=gray]Plain\n[font_size=16]already main flavor[/font_size][/color]"
-	
 
 ? flavor in topping
 	repeating = true
