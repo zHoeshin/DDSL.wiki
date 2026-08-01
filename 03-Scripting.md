@@ -124,7 +124,7 @@ a ^ b | _xor |
 a = b | none |  
 a ? b | none |  can convert b to bool using `_to_bool` method. if b is falsey, returns a. b can reference a as `_` <sup>*note</sup>
 a ?! b | none |  if a is null, returns b
-a match b| _match | used to match a value to a branch in match statements and input branches. attempts to use a._match(b) then b._match_r(a), then a._eq(b), then b._eq_r(a), then built-in a==b
+a: - b| _match | used to match a value to a branch in match statements and input branches. attempts to use a._match(b) then b._match_r(a), then a._eq(b), then b._eq_r(a), then built-in a==b
 ~a | _inv |
 !a | _not |
 +a | _pos |
