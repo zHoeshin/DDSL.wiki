@@ -26,9 +26,11 @@ signal dialogEnded
 
 ## Start a dialog from file[br][br]
 ## [code]dialog[/code]: path to the dialog resource in DDSL syntax[br]
+## [code]options[/code]: parameters for runtime execution. preferably, reuse same instances[br][br]
+## [code]variables[/code]: variables passed into the script[br][br]
 ## [code]callback[/code]: callable executed when dialog finishes[br][br]
 ## [code]return[/code]: returns Dictionary[String, Variant] of internal interpreter variables[br]
-func start(dialog: String, callback: Callable = Callable()) -> Dictionary
+func start(dialog: String, options: Options = null, variables: Dictionary = {}, callback: Callable = Callable()) -> Dictionary
 
 ## Sets the current dialog box style[br][br]
 ## [code]box[/code]: The dialog box style. Must be an instantiated scene[br]
@@ -39,7 +41,7 @@ func bindGlobal(thing: Variant, name: String)
 func removeGlobal(name: String)
 func getGlobal(name: String, default: Variant = null)
 ```
-Note that if source code needs to be passed instead of a path to a script, `startFromSource(source: String, callback: Callable = Callable()) -> Dictionary` can be used.
+Note that if source code needs to be passed instead of a path to a script, `startFromSource(source: String, options: Options = null, variables: Dictionary = {}, callback: Callable = Callable()) -> Dictionary` can be used.
 
 For the script to be able to interact with the game's world, you should first set global variables up. After this is done, the dialog can be initiated in one of the following ways
 ```gdscript
@@ -47,28 +49,32 @@ For the script to be able to interact with the game's world, you should first se
 Dialog.start("res://path/to/dialog.ddsl")
 
 # callback is executed just after the `Dialog.dialogEnded` signal is emitted
-Dialog.start("res://path/to/dialog.ddsl", null, _some_callback)
+Dialog.start("res://path/to/dialog.ddsl", null, {}, _some_callback)
 
 # an options object can also be passed for additional control
 Dialog.start("res://path/to/dialog.ddsl", defaultOptions)
 
 # or combined
-Dialog.start("res://path/to/dialog.ddsl", defaultOptions, _some_callback)
+Dialog.start("res://path/to/dialog.ddsl", defaultOptions, {}, _some_callback)
+
+# or with variables
+Dialog.start("res://path/to/dialog.ddsl", defaultOptions, {"room": someSceneNode}, _some_callback)
 
 # starting the dialog will freeze current execution until it is done, but aside from that it is the same
 var variables = await Dialog.start("res://path/to/dialog.ddsl")
-var variables = await Dialog.start("res://path/to/dialog.ddsl", null, _some_callback)
+var variables = await Dialog.start("res://path/to/dialog.ddsl", null, {}, _some_callback)
 var variables = await Dialog.start("res://path/to/dialog.ddsl", defaultOptions)
-var variables = await Dialog.start("res://path/to/dialog.ddsl", defaultOptions, _some_callback)
+var variables = await Dialog.start("res://path/to/dialog.ddsl", defaultOptions, {}, _some_callback)
 ```
 
 ## Options
 The options class is used to pass additional information to the interpreter
 ```
 Dialog.Options.new(
-	variables: Dictionary # variables accessible to the interpreter, they are identical to those declared by the dialog
-	constants: Dictionary = {} # same as variables but not reassignable
-	canAccessAutoloads: bool # toggles a dialog's ability to access singletons for sandboxing
+	constants: Dictionary = {}, # immutable and unassignable
+	canAccessAutoloads: bool = true, # controls whether autoloads are accessible
+	canAccessNamedNodes: bool = true, # controls whether nodes with unique names are accessible i.e. %player
+	canAccessNodesByPath: bool = false, # controls whether nodes can be accessed by path i.e. $Control/Player
 )
 ```
 Any of the fields can be set to null, in which case the default value will be used
