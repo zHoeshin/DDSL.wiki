@@ -59,6 +59,30 @@ somevalue:
 somevar = someval1 + someval2
 ```
 
+#### Alternative syntax
+More traditional syntax also exists
+```
+if cond1
+    body1
+elif cond2 # must use elif, not an if
+    body2
+else
+    doelse
+
+if conda
+    doa
+if condb # since if and elif are separate, no need for a terminator, they do not join
+    dob
+
+match value
+case 0
+    do0
+case 1
+    do1
+else
+    dodefault
+```
+
 # Values
 ## Literals
 ### Numbers
@@ -83,9 +107,12 @@ Resources can be loaded using `^"res://path/to/resource"` syntax. For example `^
 
 This means, a script can be imported by `binding = ^"res://path/to/script.gd"` and setting a dialog box is possible via `[^"res://path/to/dialogBox.tscn"]`.
 
+## Nodes
+Nodes can be accessed either via their name: `%nodeName` which accesses a node with a unique name in the current scene, and `$node/path` which accesses a node with a path relative to the scene root
+
 ## Variables
 For most scenarios, no special naming conventions or prefixes are required. Valid names are `somevar`, `somevar123`, `_othervar`.
-However, a local variable might shadow a global one. To force accessing a global variable, its name can be prefixed with `%`, for example, `%Inventory` will not look for a local variable named `Inventory`.
+However, a local variable might shadow a global one. To force accessing a global variable, its name can be prefixed with `@`, for example, `@Inventory` will not look for a local variable named `Inventory`.
 
 ## Built-ins
 Most of Godot's built-in functions, objects and types are accessible by the same identifier with the DSL
